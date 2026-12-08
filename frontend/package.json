@@ -1,0 +1,46 @@
+{
+  "name": "frontend",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^7.0.12",
+    "@tanstack/react-query": "^5.108.6",
+    "@tiptap/extension-image": "^3.35.1",
+    "@tiptap/extension-link": "^3.35.1",
+    "@tiptap/extension-placeholder": "^3.35.1",
+    "@tiptap/extension-underline": "^3.35.1",
+    "@tiptap/react": "^3.35.1",
+    "@tiptap/starter-kit": "^3.35.1",
+    "axios": "^1.22.0",
+    "clsx": "^2.1.1",
+    "leaflet": "^1.9.4",
+    "lucide-react": "^1.88.0",
+    "motion": "^15.0.1",
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-hook-form": "^7.93.0",
+    "sanitize-html": "^2.18.2",
+    "tailwind-merge": "^3.7.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.3",
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/leaflet": "^1.9.23",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/sanitize-html": "^2.16.2",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.0",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
+  }
+}
