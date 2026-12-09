@@ -45,6 +45,7 @@ const quickLinks = [
   { href: "/blog", label: "Insights & Blog" },
   { href: "/gallery", label: "Gallery" },
   { href: "/notices", label: "Notices" },
+  { href: "/careers", label: "Careers" },
   { href: "/contact", label: "Contact Us" },
   { href: "/apply", label: "Apply / Inquire" },
 ];

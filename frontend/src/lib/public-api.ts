@@ -2,6 +2,9 @@ import { api } from "./api-client";
 import type {
   BlogPostDetail,
   BlogPostListItem,
+  CareerOpeningDetail,
+  CareerOpeningListItem,
+  CareerOptions,
   Category,
   ContactInformation,
   CourseDetail,
@@ -60,4 +63,12 @@ export const publicApi = {
     message?: string;
     source?: string;
   }) => api.post<{ message: string }>("/inquiries", payload).then((r) => r.data),
+
+  careers: (p?: ListParams) => api.get<Paginated<CareerOpeningListItem>>("/careers", { params: params(p) }).then((r) => r.data),
+  career: (slug: string) => api.get<CareerOpeningDetail>(`/careers/${slug}`).then((r) => r.data),
+  careerOptions: () => api.get<CareerOptions>("/careers/options").then((r) => r.data),
+  applyToCareer: (payload: FormData) =>
+    api
+      .post<{ message: string }>("/careers/apply", payload, { headers: { "Content-Type": "multipart/form-data" } })
+      .then((r) => r.data),
 };

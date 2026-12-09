@@ -11,7 +11,17 @@ from slowapi.middleware import SlowAPIMiddleware
 from slowapi import _rate_limit_exceeded_handler
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from app.api.v1.routers import auth, public_catalog, public_site, admin_catalog, admin_site, admin_users, media
+from app.api.v1.routers import (
+    auth,
+    public_catalog,
+    public_site,
+    public_careers,
+    admin_catalog,
+    admin_site,
+    admin_careers,
+    admin_users,
+    media,
+)
 from app.core.config import settings
 from app.core.limiter import limiter
 
@@ -88,7 +98,9 @@ api_prefix = settings.API_V1_PREFIX
 app.include_router(auth.router, prefix=api_prefix)
 app.include_router(public_catalog.router, prefix=api_prefix)
 app.include_router(public_site.router, prefix=api_prefix)
+app.include_router(public_careers.router, prefix=api_prefix)
 app.include_router(admin_catalog.router, prefix=api_prefix)
 app.include_router(admin_site.router, prefix=api_prefix)
+app.include_router(admin_careers.router, prefix=api_prefix)
 app.include_router(admin_users.router, prefix=api_prefix)
 app.include_router(media.router, prefix=api_prefix)

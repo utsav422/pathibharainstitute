@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   BookOpen,
+  Briefcase,
   CalendarDays,
   ChevronDown,
   ClipboardList,
@@ -52,6 +53,13 @@ const groups = [
     ],
   },
   {
+    label: "Careers",
+    items: [
+      { href: "/admin/careers", label: "Job openings", icon: Briefcase },
+      { href: "/admin/career-applications", label: "Career applications", icon: ClipboardList },
+    ],
+  },
+  {
     label: "Media",
     items: [
       { href: "/admin/gallery", label: "Gallery media", icon: Images },
@@ -92,6 +100,8 @@ const labelMap: Record<string, string> = {
   "blog-categories": "Blog categories",
   notices: "Notices",
   testimonials: "Testimonials",
+  careers: "Job openings",
+  "career-applications": "Career applications",
   gallery: "Gallery media",
   "gallery-albums": "Gallery albums",
   "gallery-categories": "Gallery categories",

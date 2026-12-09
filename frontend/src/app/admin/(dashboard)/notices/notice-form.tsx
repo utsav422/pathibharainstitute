@@ -16,7 +16,6 @@ import type { Notice } from "@/lib/types";
 
 type FormValues = {
   title: string;
-  slug: string;
   category: string;
   short_description: string;
   content: string;
@@ -57,7 +56,6 @@ export function NoticeForm({ notice }: { notice?: Notice }) {
   const {register, handleSubmit, setValue, formState, control} = useForm<FormValues>({
     defaultValues: {
       title: notice?.title || "",
-      slug: notice?.slug || "",
       category: notice?.category || "",
       short_description: notice?.short_description || "",
       content: notice?.content || "",
@@ -81,11 +79,11 @@ export function NoticeForm({ notice }: { notice?: Notice }) {
   const mutation = useMutation({
     mutationFn: (payload: Record<string, unknown>) =>
       notice ? adminApi.notices.update(notice.id, payload) : adminApi.notices.create(payload),
-    onSuccess: (data) => {
+    onSuccess: () => {
       toast.success(isEdit ? "Notice saved" : "Notice created");
       queryClient.invalidateQueries({ queryKey: ["admin-notices"] });
       queryClient.invalidateQueries({ queryKey: ["admin-stats"] });
-      if (!isEdit) router.replace(`/admin/notices/${data.id}`);
+      router.replace("/admin/notices");
     },
     onError: (error) => toast.error("Could not save notice", getErrorMessage(error)),
   });
@@ -127,15 +125,9 @@ export function NoticeForm({ notice }: { notice?: Notice }) {
               <input className="input" {...register("title", { required: true })} placeholder="Notice title" />
               {formState.errors.title ? <p className="mt-1 text-xs text-danger">A title is required.</p> : null}
             </div>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div>
-                <label className="label">Slug</label>
-                <input className="input" {...register("slug")} placeholder="auto-generated-if-empty" />
-              </div>
-              <div>
-                <label className="label">Category</label>
-                <input className="input" {...register("category")} placeholder="e.g. Admission" />
-              </div>
+            <div>
+              <label className="label">Category</label>
+              <input className="input" {...register("category")} placeholder="e.g. Admission" />
             </div>
             <div>
               <label className="label">Short description</label>

@@ -16,6 +16,7 @@ from sqlalchemy import select
 from app.core.config import settings
 from app.core.database import SessionLocal
 from app.core.security import hash_password
+from app.models.career import CareerOpening
 from app.models.content import (
     BlogCategory,
     BlogPost,
@@ -489,6 +490,109 @@ def seed_notices(db, publish_demo: bool):
         _get_or_create(db, Notice, defaults=defaults, title=item["title"])
 
 
+def seed_careers(db, publish_demo: bool):
+    openings = [
+        {
+            "title": "Caregiving Instructor",
+            "department": "Academics",
+            "location": "Damak-6, Jhapa",
+            "employment_type": "Full-time",
+            "experience_level": "2+ years",
+            "salary_range": "Negotiable",
+            "vacancies": 2,
+            "short": "Deliver practical caregiver training and mentor students through supervised practice.",
+            "description": "<p>We are looking for an experienced caregiving instructor to deliver practical and classroom training. You will guide students through demonstrations, supervised practice and assessments, helping them build the confidence and skills that real care settings demand.</p>",
+            "responsibilities": [
+                "Plan and deliver practical caregiving sessions",
+                "Supervise student practice and provide constructive feedback",
+                "Assess learner competence against course outcomes",
+                "Maintain a safe, respectful learning environment",
+            ],
+            "requirements": [
+                "Relevant caregiving or nursing qualification",
+                "At least two years of practical care experience",
+                "Strong communication and mentoring skills",
+                "Commitment to person-centred, ethical care",
+            ],
+            "benefits": ["Supportive team", "Professional development", "Meaningful work"],
+            "featured": True,
+        },
+        {
+            "title": "Student Counsellor",
+            "department": "Student Services",
+            "location": "Damak-6, Jhapa",
+            "employment_type": "Full-time",
+            "experience_level": "1+ years",
+            "salary_range": "Negotiable",
+            "vacancies": 1,
+            "short": "Guide prospective students through course options, eligibility and application steps.",
+            "description": "<p>Join our student services team to support prospective learners as they explore caregiving training. You will answer inquiries, explain course pathways and help applicants complete their enrolment.</p>",
+            "responsibilities": [
+                "Respond to course and admission inquiries",
+                "Explain programmes, eligibility and next steps",
+                "Support applicants through enrolment",
+                "Maintain accurate student records",
+            ],
+            "requirements": [
+                "Strong interpersonal and communication skills",
+                "Experience in counselling, admissions or customer service",
+                "Organised and detail-oriented",
+                "Fluency in Nepali and working English",
+            ],
+            "benefits": ["Training provided", "Friendly workplace", "Career growth"],
+            "featured": False,
+        },
+        {
+            "title": "Home Care Nurse (Part-time)",
+            "department": "Care Services",
+            "location": "Jhapa",
+            "employment_type": "Part-time",
+            "experience_level": "1+ years",
+            "salary_range": "Per visit",
+            "vacancies": 3,
+            "short": "Provide compassionate in-home nursing support for older adults and families.",
+            "description": "<p>We are seeking part-time home care nurses to deliver respectful, person-centred care in clients' homes. You will support daily living, monitor wellbeing and communicate with families and the care team.</p>",
+            "responsibilities": [
+                "Provide in-home nursing and personal care support",
+                "Monitor and report changes in client wellbeing",
+                "Support mobility, nutrition and hygiene",
+                "Communicate with families and care coordinators",
+            ],
+            "requirements": [
+                "Recognised nursing qualification",
+                "Experience in elderly or home care preferred",
+                "Reliable, compassionate and professional",
+                "Valid practice documentation",
+            ],
+            "benefits": ["Flexible schedule", "Local assignments", "Supportive coordination"],
+            "featured": True,
+        },
+    ]
+    for idx, item in enumerate(openings):
+        slug = item["title"].lower().replace(" (", "-").replace(")", "").replace(" ", "-")
+        defaults = {
+            "slug": slug,
+            "department": item["department"],
+            "location": item["location"],
+            "employment_type": item["employment_type"],
+            "experience_level": item["experience_level"],
+            "salary_range": item["salary_range"],
+            "vacancies": item["vacancies"],
+            "short_description": item["short"],
+            "description": item["description"],
+            "responsibilities": item["responsibilities"],
+            "requirements": item["requirements"],
+            "benefits": item["benefits"],
+            "cover_image": IMAGES["counsel"] if idx % 2 == 1 else IMAGES["classroom"],
+            "is_featured": item["featured"],
+            "is_published": publish_demo,
+            "display_order": idx,
+            "seo_title": item["title"],
+            "seo_description": item["short"],
+        }
+        _get_or_create(db, CareerOpening, defaults=defaults, title=item["title"])
+
+
 def seed_homepage(db):
     sections = [
         {
@@ -656,6 +760,7 @@ def main() -> None:
         seed_blog(db)
         seed_gallery(db)
         seed_notices(db, args.demo)
+        seed_careers(db, args.demo)
         seed_homepage(db)
         seed_contact_and_settings(db)
         db.commit()

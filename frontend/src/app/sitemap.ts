@@ -1,6 +1,14 @@
 import type { MetadataRoute } from "next";
 import { serverGet } from "@/lib/server-api";
-import type { BlogPostListItem, CourseListItem, GalleryAlbum, Notice, Paginated, ServiceListItem } from "@/lib/types";
+import type {
+  BlogPostListItem,
+  CareerOpeningListItem,
+  CourseListItem,
+  GalleryAlbum,
+  Notice,
+  Paginated,
+  ServiceListItem,
+} from "@/lib/types";
 
 const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://pathibharainstitute.org.np";
 
@@ -12,6 +20,7 @@ const staticRoutes: { path: string; priority: number; changeFrequency: "daily" |
   { path: "/blog", priority: 0.8, changeFrequency: "weekly" },
   { path: "/gallery", priority: 0.7, changeFrequency: "monthly" },
   { path: "/notices", priority: 0.8, changeFrequency: "daily" },
+  { path: "/careers", priority: 0.8, changeFrequency: "weekly" },
   { path: "/contact", priority: 0.7, changeFrequency: "monthly" },
   { path: "/apply", priority: 0.8, changeFrequency: "monthly" },
   { path: "/privacy", priority: 0.3, changeFrequency: "yearly" },
@@ -21,11 +30,12 @@ const staticRoutes: { path: string; priority: number; changeFrequency: "daily" |
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
 
-  const [courses, services, blogs, notices, albums] = await Promise.all([
+  const [courses, services, blogs, notices, careers, albums] = await Promise.all([
     serverGet<Paginated<CourseListItem>>("/courses?page_size=100"),
     serverGet<Paginated<ServiceListItem>>("/services?page_size=100"),
     serverGet<Paginated<BlogPostListItem>>("/blogs?page_size=100"),
     serverGet<Paginated<Notice>>("/notices?page_size=100"),
+    serverGet<Paginated<CareerOpeningListItem>>("/careers?page_size=100"),
     serverGet<GalleryAlbum[]>("/gallery/albums"),
   ]);
 
@@ -69,6 +79,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(notice.updated_at),
       changeFrequency: "weekly",
       priority: 0.5,
+    });
+  });
+
+  careers?.items.forEach((career) => {
+    entries.push({
+      url: `${baseUrl}/careers/${career.slug}`,
+      lastModified: new Date(career.updated_at),
+      changeFrequency: "weekly",
+      priority: 0.6,
     });
   });
 

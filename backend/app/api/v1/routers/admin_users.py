@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 from app.core.database import get_db
 from app.core.deps import get_current_user, require_admin, require_super_admin
 from app.core.security import hash_password
+from app.models.career import CareerApplication, CareerOpening
 from app.models.content import BlogPost, Course, GalleryMedia, Service
 from app.models.site import Inquiry, Notice
 from app.models.user import AdminUser, AuditLog, Role
@@ -128,6 +129,16 @@ def dashboard_stats(db: Session = Depends(get_db)):
         "inquiries": {
             "total": count(Inquiry),
             "pending": count(Inquiry, Inquiry.status == "new"),
+        },
+        "careers": {
+            "total": count(CareerOpening, CareerOpening.deleted_at.is_(None)),
+            "published": count(
+                CareerOpening, CareerOpening.deleted_at.is_(None), CareerOpening.is_published.is_(True)
+            ),
+        },
+        "career_applications": {
+            "total": count(CareerApplication),
+            "pending": count(CareerApplication, CareerApplication.status == "new"),
         },
     }
 

@@ -16,7 +16,6 @@ import type { BlogPostDetail } from "@/lib/types";
 
 type FormValues = {
   title: string;
-  slug: string;
   category_id: string;
   excerpt: string;
   cover_image: string;
@@ -55,7 +54,6 @@ export function BlogForm({ post }: { post?: BlogPostDetail }) {
   const {register, handleSubmit, setValue, formState, control} = useForm<FormValues>({
     defaultValues: {
       title: post?.title || "",
-      slug: post?.slug || "",
       category_id: post?.category?.id || "",
       excerpt: post?.excerpt || "",
       cover_image: post?.cover_image || "",
@@ -80,11 +78,11 @@ export function BlogForm({ post }: { post?: BlogPostDetail }) {
   const mutation = useMutation({
     mutationFn: (payload: Record<string, unknown>) =>
       post ? adminApi.blogs.update(post.id, payload) : adminApi.blogs.create(payload),
-    onSuccess: (data) => {
+    onSuccess: () => {
       toast.success(isEdit ? "Article saved" : "Article created");
       queryClient.invalidateQueries({ queryKey: ["admin-blogs"] });
       queryClient.invalidateQueries({ queryKey: ["admin-stats"] });
-      if (!isEdit) router.replace(`/admin/blog/${data.id}`);
+      router.replace("/admin/blog");
     },
     onError: (error) => toast.error("Could not save article", getErrorMessage(error)),
   });
@@ -123,10 +121,6 @@ export function BlogForm({ post }: { post?: BlogPostDetail }) {
               <label className="label">Title *</label>
               <input className="input" {...register("title", { required: true })} placeholder="Article title" />
               {formState.errors.title ? <p className="mt-1 text-xs text-danger">A title is required.</p> : null}
-            </div>
-            <div>
-              <label className="label">Slug</label>
-              <input className="input" {...register("slug")} placeholder="auto-generated-if-empty" />
             </div>
             <div>
               <label className="label">Excerpt</label>

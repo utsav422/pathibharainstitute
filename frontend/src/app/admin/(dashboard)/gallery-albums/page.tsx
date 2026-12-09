@@ -18,7 +18,6 @@ import { resolveMediaUrl } from "@/lib/utils";
 
 type FormValues = {
   title: string;
-  slug: string;
   description: string;
   cover_image: string;
   category_id: string;
@@ -182,7 +181,6 @@ function AlbumForm({
   const {register, handleSubmit, setValue, control} = useForm<FormValues>({
     defaultValues: {
       title: album?.title || "",
-      slug: album?.slug || "",
       description: album?.description || "",
       cover_image: album?.cover_image || "",
       category_id: album?.category?.id || "",
@@ -217,22 +215,16 @@ function AlbumForm({
         <label className="label">Title *</label>
         <input className="input" {...register("title", { required: true })} />
       </div>
-      <div className="grid gap-4 sm:grid-cols-2">
-        <div>
-          <label className="label">Slug</label>
-          <input className="input" {...register("slug")} placeholder="auto-generated-if-empty" />
-        </div>
-        <div>
-          <label className="label">Category</label>
-          <select className="select" {...register("category_id")}>
-            <option value="">Uncategorised</option>
-            {categories.map((category) => (
-              <option key={category.id} value={category.id}>
-                {category.name}
-              </option>
-            ))}
-          </select>
-        </div>
+      <div>
+        <label className="label">Category</label>
+        <select className="select" {...register("category_id")}>
+          <option value="">Uncategorised</option>
+          {categories.map((category) => (
+            <option key={category.id} value={category.id}>
+              {category.name}
+            </option>
+          ))}
+        </select>
       </div>
       <div>
         <label className="label">Description</label>

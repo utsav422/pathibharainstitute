@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import {
   ArrowRight,
+  Briefcase,
   CalendarDays,
   ClipboardList,
   GraduationCap,
@@ -22,6 +23,7 @@ const quickActions = [
   { href: "/admin/courses/new", label: "Add a course", icon: GraduationCap },
   { href: "/admin/notices/new", label: "Publish a notice", icon: CalendarDays },
   { href: "/admin/blog/new", label: "Write an article", icon: Newspaper },
+  { href: "/admin/careers/new", label: "Post a job opening", icon: Briefcase },
   { href: "/admin/gallery", label: "Upload gallery media", icon: ImageIcon },
 ];
 
@@ -58,6 +60,14 @@ export default function DashboardPage() {
             hint={`${stats.inquiries.total} total inquiries`}
             icon={MessageSquare}
             tone="warm"
+          />
+          <StatCard label="Open roles" value={stats.careers.total} hint={`${stats.careers.published} published`} icon={Briefcase} />
+          <StatCard
+            label="Job applications"
+            value={stats.career_applications.pending}
+            hint={`${stats.career_applications.total} total applications`}
+            icon={Users}
+            tone="info"
           />
         </div>
       ) : null}

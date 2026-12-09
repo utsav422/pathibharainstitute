@@ -233,6 +233,61 @@ export type Inquiry = {
   updated_at: string;
 };
 
+export type CareerOpeningListItem = {
+  id: string;
+  title: string;
+  slug: string;
+  department?: string | null;
+  location?: string | null;
+  employment_type: string;
+  experience_level?: string | null;
+  salary_range?: string | null;
+  vacancies: number;
+  short_description?: string | null;
+  cover_image?: string | null;
+  application_deadline?: string | null;
+  is_featured: boolean;
+  is_published: boolean;
+  display_order: number;
+  created_at: string;
+  updated_at: string;
+};
+
+export type CareerOpeningDetail = CareerOpeningListItem & {
+  description?: string | null;
+  responsibilities?: string[] | null;
+  requirements?: string[] | null;
+  benefits?: string[] | null;
+  seo_title?: string | null;
+  seo_description?: string | null;
+  applications_count: number;
+};
+
+export type CareerOptions = {
+  departments: string[];
+  employment_types: string[];
+};
+
+export type CareerApplication = {
+  id: string;
+  career_id?: string | null;
+  career_title?: string | null;
+  full_name: string;
+  email: string;
+  phone: string;
+  current_location?: string | null;
+  highest_qualification?: string | null;
+  years_experience?: string | null;
+  cover_letter?: string | null;
+  resume_url?: string | null;
+  portfolio_url?: string | null;
+  status: string;
+  source?: string | null;
+  admin_notes?: string | null;
+  created_at: string;
+  updated_at: string;
+};
+
 export type AdminRole = { id: string; name: string };
 
 export type AdminUser = {
@@ -286,6 +341,8 @@ export type DashboardStats = {
   gallery_media: { total: number };
   notices: { active: number };
   inquiries: { total: number; pending: number };
+  careers: { total: number; published: number };
+  career_applications: { total: number; pending: number };
   recent_inquiries: {
     id: string;
     full_name: string;

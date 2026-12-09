@@ -15,7 +15,6 @@ import type { ServiceDetail } from "@/lib/types";
 
 type FormValues = {
   title: string;
-  slug: string;
   category_id: string;
   short_description: string;
   cover_image: string;
@@ -56,7 +55,6 @@ export function ServiceForm({ service }: { service?: ServiceDetail }) {
   const {register, handleSubmit, setValue, formState, control} = useForm<FormValues>({
     defaultValues: {
       title: service?.title || "",
-      slug: service?.slug || "",
       category_id: service?.category?.id || "",
       short_description: service?.short_description || "",
       cover_image: service?.cover_image || "",
@@ -85,11 +83,11 @@ export function ServiceForm({ service }: { service?: ServiceDetail }) {
   const mutation = useMutation({
     mutationFn: (payload: Record<string, unknown>) =>
       service ? adminApi.services.update(service.id, payload) : adminApi.services.create(payload),
-    onSuccess: (data) => {
+    onSuccess: () => {
       toast.success(isEdit ? "Service saved" : "Service created");
       queryClient.invalidateQueries({ queryKey: ["admin-services"] });
       queryClient.invalidateQueries({ queryKey: ["admin-stats"] });
-      if (!isEdit) router.replace(`/admin/services/${data.id}`);
+      router.replace("/admin/services");
     },
     onError: (error) => toast.error("Could not save service", getErrorMessage(error)),
   });
@@ -131,22 +129,16 @@ export function ServiceForm({ service }: { service?: ServiceDetail }) {
               <input className="input" {...register("title", { required: true })} placeholder="e.g. Home Care Support" />
               {formState.errors.title ? <p className="mt-1 text-xs text-danger">A title is required.</p> : null}
             </div>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div>
-                <label className="label">Slug</label>
-                <input className="input" {...register("slug")} placeholder="auto-generated-if-empty" />
-              </div>
-              <div>
-                <label className="label">Category</label>
-                <select className="select" {...register("category_id")}>
-                  <option value="">Uncategorised</option>
-                  {categoriesQuery.data?.items.map((category) => (
-                    <option key={category.id} value={category.id}>
-                      {category.name}
-                    </option>
-                  ))}
-                </select>
-              </div>
+            <div>
+              <label className="label">Category</label>
+              <select className="select" {...register("category_id")}>
+                <option value="">Uncategorised</option>
+                {categoriesQuery.data?.items.map((category) => (
+                  <option key={category.id} value={category.id}>
+                    {category.name}
+                  </option>
+                ))}
+              </select>
             </div>
             <div>
               <label className="label">Short description</label>

@@ -3,6 +3,9 @@ import type {
   AdminUser,
   BlogPostDetail,
   BlogPostListItem,
+  CareerApplication,
+  CareerOpeningDetail,
+  CareerOpeningListItem,
   Category,
   ContactInformation,
   CourseDetail,
@@ -28,6 +31,8 @@ export type DashboardStats = {
   gallery_media: { total: number };
   notices: { active: number };
   inquiries: { total: number; pending: number };
+  careers: { total: number; published: number };
+  career_applications: { total: number; pending: number };
   recent_inquiries: {
     id: string;
     full_name: string;
@@ -104,6 +109,8 @@ export const adminApi = {
   galleryAlbums: resource<GalleryAlbum, GalleryAlbum>("/admin/gallery-albums"),
   galleryMedia: resource<GalleryMedia, GalleryMedia>("/admin/gallery-media"),
   inquiries: resource<Inquiry, Inquiry>("/admin/inquiries"),
+  careers: resource<CareerOpeningListItem, CareerOpeningDetail>("/admin/careers"),
+  careerApplications: resource<CareerApplication, CareerApplication>("/admin/career-applications"),
   testimonials: resource<Testimonial, Testimonial>("/admin/testimonials"),
 
   courseCategories: resource<Category, Category>("/admin/course-categories"),
@@ -112,6 +119,8 @@ export const adminApi = {
   galleryCategories: resource<Category, Category>("/admin/gallery-categories"),
 
   inquiryStats: () => api.get<InquiryStats>("/admin/inquiries/stats").then((r) => r.data),
+  careerApplicationStats: () =>
+    api.get<{ total: number; by_status: Record<string, number> }>("/admin/career-applications/stats").then((r) => r.data),
 
   contact: {
     get: () => api.get<ContactInformation>("/admin/contact").then((r) => r.data),

@@ -24,7 +24,6 @@ type ModuleRow = {
 
 type FormValues = {
   title: string;
-  slug: string;
   category_id: string;
   short_description: string;
   cover_image: string;
@@ -60,7 +59,6 @@ const splitLines = (value: string) =>
 
 const defaults: FormValues = {
   title: "",
-  slug: "",
   category_id: "",
   short_description: "",
   cover_image: "",
@@ -115,7 +113,6 @@ export function CourseForm({ course }: { course?: CourseDetail }) {
     defaultValues: course
       ? {
           title: course.title,
-          slug: course.slug,
           category_id: course.category?.id || "",
           short_description: course.short_description || "",
           cover_image: course.cover_image || "",
@@ -155,15 +152,11 @@ export function CourseForm({ course }: { course?: CourseDetail }) {
   const mutation = useMutation({
     mutationFn: (payload: Record<string, unknown>) =>
       course ? adminApi.courses.update(course.id, payload) : adminApi.courses.create(payload),
-    onSuccess: (data) => {
+    onSuccess: () => {
       toast.success(isEdit ? "Course saved" : "Course created", "The course has been saved successfully.");
       queryClient.invalidateQueries({ queryKey: ["admin-courses"] });
       queryClient.invalidateQueries({ queryKey: ["admin-stats"] });
-      if (!isEdit) {
-        router.replace(`/admin/courses/${data.id}`);
-      } else {
-        router.refresh();
-      }
+      router.replace("/admin/courses");
     },
     onError: (error) => toast.error("Could not save course", getErrorMessage(error)),
   });
@@ -219,22 +212,16 @@ export function CourseForm({ course }: { course?: CourseDetail }) {
               <input className="input" {...register("title", { required: true })} placeholder="e.g. Basic Caregiver Training" />
               {formState.errors.title ? <p className="mt-1 text-xs text-danger">A title is required.</p> : null}
             </div>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div>
-                <label className="label">Slug</label>
-                <input className="input" {...register("slug")} placeholder="auto-generated-if-empty" />
-              </div>
-              <div>
-                <label className="label">Category</label>
-                <select className="select" {...register("category_id")}>
-                  <option value="">Uncategorised</option>
-                  {categoriesQuery.data?.items.map((category) => (
-                    <option key={category.id} value={category.id}>
-                      {category.name}
-                    </option>
-                  ))}
-                </select>
-              </div>
+            <div>
+              <label className="label">Category</label>
+              <select className="select" {...register("category_id")}>
+                <option value="">Uncategorised</option>
+                {categoriesQuery.data?.items.map((category) => (
+                  <option key={category.id} value={category.id}>
+                    {category.name}
+                  </option>
+                ))}
+              </select>
             </div>
             <div>
               <label className="label">Short description</label>
