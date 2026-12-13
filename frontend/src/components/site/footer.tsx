@@ -93,7 +93,7 @@ export function Footer({
       <div className="container-page relative">
         <div className="grid gap-7 py-8 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_0.9fr_1.15fr] lg:gap-6 lg:py-10">
           <div className="sm:col-span-2 lg:col-span-1">
-            <Logo dark />
+            <Logo dark imageSrc="/logobg.jpg" imageClassName="h-16 w-auto rounded-lg object-contain sm:h-[4.5rem] sm:w-auto" />
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/72">
               {settings?.site_description ||
                 "A caregiver training institute in Damak-6, Jhapa, Nepal, building skilled, compassionate caregivers through practical, person-centred education."}
