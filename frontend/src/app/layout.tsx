@@ -61,9 +61,9 @@ export const metadata: Metadata = {
       "Practical caregiver training, nursing assistant education and compassionate care learning in Nepal.",
   },
   icons: {
-    icon: "/brand-mark.png",
-    shortcut: "/brand-mark.png",
-    apple: "/brand-mark.png",
+    icon: "/brand-mark-logo.png",
+    shortcut: "/brand-mark-logo.png",
+    apple: "/brand-mark-logo.png",
   },
   robots: { index: true, follow: true },
   alternates: { canonical: siteUrl },

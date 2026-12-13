@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 export function Logo({
   dark = false,
   className,
-  imageSrc = "/brand-mark.png",
+  imageSrc = "/brand-mark-logo.png",
   imageClassName,
 }: {
   dark?: boolean;

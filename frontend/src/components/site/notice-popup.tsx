@@ -103,7 +103,7 @@ export function NoticePopup() {
             <div className="flex items-start gap-3 pr-10 sm:gap-4 sm:pr-0">
               <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-primary/15 bg-white p-1.5 shadow-sm sm:h-16 sm:w-16">
                 <Image
-                  src="/brand-mark.png"
+                  src="/brand-mark-logo.png"
                   alt="Pathibhara Institute logo"
                   width={444}
                   height={444}
@@ -223,7 +223,7 @@ export function NoticePopup() {
               <div className="relative flex h-20 w-20 rotate-[-7deg] items-center justify-center rounded-full border-2 border-primary/35 bg-white/50 p-1">
                 <div className="flex h-full w-full flex-col items-center justify-center rounded-full border border-dashed border-primary/30 text-center">
                   <Image
-                    src="/brand-mark.png"
+                    src="/brand-mark-logo.png"
                     alt=""
                     width={444}
                     height={444}

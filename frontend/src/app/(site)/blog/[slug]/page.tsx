@@ -64,7 +64,7 @@ export default async function BlogDetailPage({ params }: { params: Promise<Param
     publisher: {
       "@type": "Organization",
       name: "Pathibhara Institute of Training and Skills",
-      logo: { "@type": "ImageObject", url: "/brand-mark.png" },
+      logo: { "@type": "ImageObject", url: "/brand-mark-logo.png" },
     },
   };
 

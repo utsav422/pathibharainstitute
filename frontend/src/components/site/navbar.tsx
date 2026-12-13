@@ -87,7 +87,7 @@ export function Navbar({ contact }: { contact?: ContactInformation | null }) {
         )}
       >
         <nav className="container-page flex h-[var(--nav-height)] items-center justify-between gap-4" aria-label="Primary">
-                <Logo imageSrc="/brand-mark.png" />
+                <Logo imageSrc="/brand-mark-logo.png" />
 
           <div className="hidden items-center gap-7 xl:flex">
             {links.map((link) => (
@@ -141,7 +141,7 @@ export function Navbar({ contact }: { contact?: ContactInformation | null }) {
               aria-label="Mobile navigation"
             >
               <div className="flex items-center justify-between border-b border-line px-5 py-4">
-          <Logo imageSrc="/brand-mark.png" />
+          <Logo imageSrc="/brand-mark-logo.png" />
                 <button
                   type="button"
                   onClick={() => setOpen(false)}
